@@ -1,0 +1,13 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+behavior:
+  update: "new"
+## enable following when all testcase results to be generated
+## without stopping on an error (like unseen/changed values)
+#  force_pass: true
+## enable following when you simply want to accept testcase results
+## for the first time, cuz you know they're all right
+#  update: "unseen"
+test:
+  runner: "nextest"

@@ -1,0 +1,24 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/tests.rs
+expression: writer_received_values
+---
+[
+  GenericWriterMessage(
+    match_pattern_schemas: {
+      "test_pattern_1": [
+        CaptureGroup(
+          name: "two",
+          data_type: String,
+        ),
+      ],
+    },
+    captured_data: {
+      "test_pattern_1": [
+        [
+          "e",
+        ],
+      ],
+    },
+    metadata_origin: "test_origin",
+  ),
+]

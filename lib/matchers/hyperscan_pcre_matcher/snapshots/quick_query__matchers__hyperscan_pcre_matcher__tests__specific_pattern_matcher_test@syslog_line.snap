@@ -1,0 +1,52 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/tests.rs
+expression: writer_received_values
+snapshot_kind: text
+---
+[
+  GenericWriterMessage(
+    match_pattern_schemas: {
+      "test_pattern": [
+        CaptureGroup(
+          name: "timestamp",
+          data_type: TimestampSyslog,
+        ),
+        CaptureGroup(
+          name: "hostname",
+          data_type: String,
+        ),
+        CaptureGroup(
+          name: "program",
+          data_type: String,
+        ),
+        CaptureGroup(
+          name: "pid",
+          data_type: Integer,
+        ),
+        CaptureGroup(
+          name: "message",
+          data_type: String,
+        ),
+      ],
+    },
+    captured_data: {
+      "test_pattern": [
+        [
+          "May 11 15:17:02",
+          "host-a",
+          "sshd",
+          "10973",
+          "Accepted publickey for alice from 198.51.100.7 port 50022 ssh2",
+        ],
+        [
+          "May 11 15:17:05",
+          "host-a",
+          "CRON",
+          "10980",
+          "pam_unix(cron:session): session opened for user root by (uid=0)",
+        ],
+      ],
+    },
+    metadata_origin: "test_origin",
+  ),
+]

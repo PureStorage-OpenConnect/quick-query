@@ -1,0 +1,66 @@
+
+FILES = "tests/test_logs/generated.log"
+# FILES = "tests/test_logs/generated.log.gz"
+# FILES = "tests/test_logs/generated.log.zst"
+
+TCP_CLIENT_PORT = 8184
+
+TCP_CLIENT_TIMES_TO_TRANSMIT = 1
+
+# FILES = "tests/test_logs/generated.log" "tests/test_logs/generated.log" "tests/test_logs/generated.log"
+
+## the file we use for perf comparison (generate it with `make -C tasks generate-test-logs`)
+FILES = tests/test_logs/generated.log
+
+
+## small sample
+# QQ_SOCKET_PATH = /tmp/qq-v800-sample-sock
+# FILES = "tests/test_data/sample_lines.log"
+
+## grok stuff
+# FILES = "tests/test_data/sample_lines.log"
+# FILES = "tests/test_logs/generated.log"
+QQ_SOCKET_PATH = "/tmp/qq-v800-grok-sock"
+
+
+LOG_LEVEL = error
+# LOG_LEVEL = warn
+LOG_LEVEL = info
+# LOG_LEVEL = debug
+# LOG_LEVEL = trace
+
+
+QQ_TEST_CONFIG = $(CONFIG_DIR)/test_config.ron
+# QQ_TEST_CONFIG = $(CONFIG_DIR)/example_run_config.ron
+# QQ_TEST_CONFIG = $(CONFIG_DIR)/build_protos_config.ron
+
+MEMORY_PROFILER_OUTPUT_NAME = memory-profiling_qq-deser-tcp
+
+CARGO_PROFILE = dev
+# CARGO_PROFILE = optimized-dev
+# CARGO_PROFILE = release
+
+# ARTIFACT_DELIVERABLES = $(CONFIG_DIR)/test_config.ron $(CONFIG_DIR)/flb1.conf
+
+## package with the grok derived patterns
+ARTIFACT_DELIVERABLES = $(QQ_TLD)/tests/test_patterns/grok $(CONFIG_DIR)/flb1.conf $(CONFIG_DIR)/example_run_config.ron $(QQ_TLD)/tests/test_patterns/temp_store/
+ARTIFACT_NAME_APPEND = ".grok"
+
+## package with only the sample patterns
+# ARTIFACT_DELIVERABLES = $(CONFIG_DIR)/sample_patterns_file.ron $(CONFIG_DIR)/sample_patterns_file.json $(CONFIG_DIR)/test_config.ron $(QQ_TLD)/tests/test_patterns/temp_store/
+# ARTIFACT_NAME_APPEND = ".sample"
+
+MEMORY_PROFILER_LOG = error
+
+# MEMORY_PROFILER_OUTPUT_NAME = simple-memprofile
+# MEMORY_PROFILER_OUTPUT_NAME = big-simple-memprofile
+# MEMORY_PROFILER_OUTPUT_NAME = tcp-small-memprofile
+
+# FLAMEGRAPH_OUT = ./temp/flamegraph-tcp.svg
+# FLAMEGRAPH_OUT = ./temp/flamegraph-flb-json.svg
+# FLAMEGRAPH_OUT = ./temp/flamegraph-flb-msgpack.svg
+# FLAMEGRAPH_OUT = ./temp/flamegraph-debug.svg
+# FLAMEGRAPH_OUT = ./temp/flamegraph-hs-block-optimized-dev.svg
+FLAMEGRAPH_OUT = ./temp/flamegraph-qq-v8.svg
+
+SHOPTS = systemd-run --user --scope -p CPUQuota=1500% -p MemoryHigh=3.5G -p MemoryMax=4G

@@ -1,0 +1,13 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/pcre_pattern_matcher.rs
+expression: "(captured_group_values, bytes_extracted)"
+snapshot_kind: text
+---
+(
+    [
+        "a",
+        None,
+        "bc",
+    ],
+    3,
+)

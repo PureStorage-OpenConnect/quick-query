@@ -1,0 +1,86 @@
+---
+source: tests/matchers/hyperscan_pcre_matcher.rs
+expression: writer_received_values
+---
+[
+  GenericWriterMessage(
+    match_pattern_schemas: {
+      "p1": [
+        CaptureGroup(
+          name: "onething",
+          data_type: String,
+        ),
+      ],
+      "p2": [
+        CaptureGroup(
+          name: "twothing",
+          data_type: String,
+        ),
+      ],
+    },
+    captured_data: {
+      "p1": [
+        [
+          "pretium laoreet quis et dolor.",
+        ],
+        [
+          "velit.",
+        ],
+        [
+          "porttitor.",
+        ],
+        [
+          "tempor mollis nec vitae magna.",
+        ],
+        [
+          "mollis, quis porttitor nisi iaculis.",
+        ],
+      ],
+      "p2": [
+        [
+          "Lorem ipsum dolor sit ",
+        ],
+        [
+          "In dignissim felis vel qu",
+        ],
+        [
+          "Aenean non augue facilisis, aliqu",
+        ],
+        [
+          "Eti",
+        ],
+        [
+          "Null",
+        ],
+        [
+          "Eti",
+        ],
+      ],
+    },
+    metadata_origin: "test_origin",
+  ),
+  GenericWriterMessage(
+    match_pattern_schemas: {
+      "pat1": [
+        CaptureGroup(
+          name: "nothing",
+          data_type: String,
+        ),
+      ],
+    },
+    captured_data: {
+      "pat1": [
+        [
+          " auctor, non mattis lectus porttit",
+        ],
+        [
+          " temp",
+        ],
+        [
+          " mollis, quis porttit",
+        ],
+      ],
+    },
+    metadata_origin: "test_origin",
+  ),
+]

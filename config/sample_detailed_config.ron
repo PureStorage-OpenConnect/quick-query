@@ -1,0 +1,240 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+/// All possible configurations
+
+QQConfig (
+    instance_name: "qq-test", // optional; default: qq. BUT PLEASE SPECIFY THIS FOR PROPER VIEWING IN DASHBOARD
+    core_runtime_worker_threads: 1, // optional; default: same as nproc
+    max_concurrent_pattern_compilation_tasks: 1, // optional; default: same as nproc
+    inputs_with_transformers: {
+        "reg_1": RegularFiles (
+            files: [
+                "tests/test_logs/generated.log.gz",
+
+                /// r#""# is the method to specify string such that you don't have to escape characters
+                /// you can use it for any string in the ron file
+                r#"tests/test_data/sample_lines.log"#,
+            ],
+
+            /// CHOOSE ANY ONE data_format. // optional; default: PlainText().
+            data_format: PlainText (),
+            data_format: Gzip (),
+            data_format: Zstd (),
+            data_format: PlainText (
+                input_stream_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Gzip (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Zstd (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+
+            match_with_pattern_sets: [ // optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+            
+            input_stream_mmap_chunk_size_mb: 1, // optional; default: 4
+        ),
+        // If input is from terminal, you'll need to press Ctrl+C and Enter to stop the program.
+        "stdin_1": Stdin (
+            /// CHOOSE ANY ONE data_format. // optional; default: PlainText().
+            data_format: PlainText (),
+            data_format: Gzip (),
+            data_format: Zstd (),
+            data_format: PlainText (
+                input_stream_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Gzip (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Zstd (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+
+            match_with_pattern_sets: [ // optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+        ),
+        "tcp_1": TCPSocket (
+            bind_ip: "127.0.0.1",
+            bind_port: 8181,
+            /// CHOOSE ANY ONE data_format. // optional; default: PlainText().
+            data_format: PlainText (),
+            data_format: Gzip (),
+            data_format: Zstd (),
+            data_format: PlainText (
+                input_stream_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Gzip (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Zstd (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: FluentBitMsgPack, // if you send 'tag' with the message, it will be ignored!
+            data_format: FluentBitMsgPackWithTag,
+
+
+            match_with_pattern_sets: [ // optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+
+        ),
+        "uds_server_1": UnixSocket (
+            path: "/tmp/qq-123",
+
+            /// CHOOSE ANY ONE data_format. // optional; default: PlainText().
+            data_format: PlainText (),
+            data_format: Gzip (),
+            data_format: Zstd (),
+            data_format: PlainText (
+                input_stream_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Gzip (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Zstd (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+
+            match_with_pattern_sets: [ // optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+        ),
+        "uds_client_1": UnixSocketClient (
+            path: "/tmp/qq-456",
+            origin: "whatever.log",
+
+            /// CHOOSE ANY ONE data_format. // optional; default: PlainText().
+            data_format: PlainText (),
+            data_format: Gzip (),
+            data_format: Zstd (),
+            data_format: PlainText (
+                input_stream_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Gzip (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+            data_format: Zstd (
+                input_stream_to_transformer_source_chan_size: 1, // optional; default: 32
+                transformer_sink_chan_size: 10, // optional; default: 32
+            ),
+
+            match_with_pattern_sets: [ // optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+        ),
+    },
+    matcher: HyperscanPCREMatcher (
+        max_concurrent_match_tasks: 1, // optional; default: same as `nproc`
+        pattern_sets: {
+            "samples_2": MatchPatternSet (
+                files: [
+                    "tests/test_patterns/grok/linux_syslog.ron",
+                    "config/sample_patterns_file.ron",
+                ],
+            ),
+            "samples_1": MatchPatternSet (
+                files: [
+                    "config/sample_patterns_file.json",
+                ],
+            ),
+        },
+        hyperscan_database_dir: "./temp/",
+    ),
+    outputs: { // there should be at least 1 output
+        "faker_1": Faker (
+            matcher_to_output_chan_size: 32, // optional; default:32
+        ),
+        "faker_2": Faker (),
+        "ser_files": Serializer (
+            tables_filepath: "./temp/serializer.db.tables",
+            values_filepath: "/dev/null",
+            matcher_to_output_chan_size: 32, // optional; default:32
+            from_pattern_sets: [// optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+        ),
+        "sqlite_1": SQLite (
+            db_filepath: "./temp/qq-test-sqlite.db",
+            matcher_to_output_chan_size: 32, // optional; default:32
+            wal: false, // optional; default: false (improved perf, but DB corruption possible on QQ crash)
+            from_pattern_sets: [// optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+        ),
+        "dyn_proto_1": DynamicProtoFaker (
+            protobuf_dir: "./temp/protodir",
+            use_existing_proto_files: false, // optional; default: false. prefer not to set to true
+
+            /// CHOOSE ANY ONE generate_summary. optional; default: Disabled
+            generate_summary: Disabled,
+            generate_summary: Stdout,
+            generate_summary: File ( filepath: "protofaker_summary" ),
+
+            matcher_to_output_chan_size: 32, // optional; default:32
+            from_pattern_sets: [// optional; default: `[]` (empty means all patternsets).
+                "samples_1",
+            ],
+        ),
+    },
+
+    /// Metrics configurations - USE ANY ONE, optional; default:  Stdout(interval_secs: 10)
+    metrics: None,
+    metrics: File (
+        filepath: "./temp/metrics-qq-test.txt",
+        interval_secs: 2,
+    ),
+    // Go to http://localhost:3301/ (local SigNoz) to view stuff
+    metrics: SigNoz (
+        endpoint_host: "localhost",
+        endpoint_port: 8186,
+        interval_secs: 10,
+    ),
+    metrics: MetricsObserver(port: 8125),
+    metrics: Stdout(interval_secs: 5),
+
+    /// Choose any one. If not chosen, optional; default: Enabled ( interval_secs: 2 )
+    process_metrics: Disabled,
+    process_metrics: Enabled ( interval_secs: 10 ),
+
+    /// Tracing + Logging configuration - USE ANY ONE. optional; default: Stdout
+    // Go to http://localhost:3301/ (local SigNoz) to view stuff
+    logging: OtelLogsWithStdout (
+        endpoint: "http://localhost:4317",
+        batch_export_timeout_secs: 10,
+    ),
+    // Go to http://localhost:3301/ (local SigNoz) to view stuff
+    logging: OtelTracesWithStdout (
+        endpoint: "http://localhost:4317",
+        batch_export_timeout_secs: 10,
+    ),
+    logging: None,
+    logging: Stdout,
+    logging: File ( filepath: "qq_v8_logging.log" ),
+
+    buffered_input_transformer_source_chan_size: 32,  // optional; default: 32
+    matcher_source_chan_size: 32,  // optional; default: 32
+)
+
+/// Example patterns file:
+/// - you can use JSON or RON (human friendly - raw strings feature means no need to escape strings)
+/// - for converting JSON to RON, you can use script `tasks/qq_patterns_json_to_ron.rs`,
+///   which can be run from Makefile using `cd tasks && make convert-qq-patterns-json-to-ron`,
+///   for which you'll need to install `rust-script` and give proper arguments in Makefile.
+/// - To install `rust-script`, ensure you've got the rust toolchain installed and then do
+///   `cd tasks && make install-rust-script`
+///
+/// JSON example: sample_patterns_file.json
+/// RON example: sample_patterns_file.ron (notice the raw strings and the neat var_schema definition)

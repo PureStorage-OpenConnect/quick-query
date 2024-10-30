@@ -1,0 +1,44 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+/target
+/build
+
+# build artifacts
+.config
+**/temp*
+!temp/
+temp/**
+!temp/.gitkeep
+!temp/protodir/
+temp/protodir/**
+!temp/protodir/.gitkeep
+
+# test artifacts
+**/*.log
+**/*.db
+**/*.db.tmp/*
+**/*.db.tables
+**/*.db.values
+**/*-shm
+**/*-wal
+**/cdp-hs-*
+**/flamegraph*.svg
+.gdb_history
+tests/test_logs/
+tests/test_patterns/*ignore/
+tests/test_patterns/*ignore.json
+tests/test_patterns/*ignore.ron
+**/*.data
+**/*.data.old
+
+# other exceptions
+!tests/test_patterns/temp_store
+# curated sample lines (see tests/test_patterns/grok/README.md)
+!tests/test_data/*.log
+
+# python
+__pycache__/
+
+# AI agents
+.augment

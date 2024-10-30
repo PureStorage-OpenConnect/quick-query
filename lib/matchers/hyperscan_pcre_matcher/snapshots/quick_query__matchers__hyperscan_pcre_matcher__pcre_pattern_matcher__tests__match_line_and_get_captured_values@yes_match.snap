@@ -1,0 +1,18 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/pcre_pattern_matcher.rs
+expression: "(captured_group_values, bytes_extracted)"
+snapshot_kind: text
+---
+(
+    [
+        "May 11 15:17:02",
+        "host-a",
+        "sshd",
+        "10973",
+        "publickey",
+        "alice",
+        "198.51.100.7",
+        "50022",
+    ],
+    61,
+)

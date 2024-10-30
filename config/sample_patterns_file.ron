@@ -1,0 +1,29 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+// this is more human friendly than JSON/YAML
+[
+    (
+        type: re,
+        search: r#"^(?P<timestamp>\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}\.\d{6}).*$"#,
+        example: Some("2020-01-07 01:17:01.712187 host-a worker[16360]: job finished in 1.055ms; persisted 6 records for 1 waiters"),
+        key: "table_abcd",
+        var_schema: {
+            "timestamp": timestamp,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^(?P<timestamp>\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}:\d{2}\.\d{6})\s(?P<vstr>[^\s]+)\s(?P<vuint>[^\s]+)\s(?P<vdouble>[^\s]+)ms\s(?P<vbool>[^\s]+)\s(?P<vint>[^\s]+)$"#,
+        example: Some("2020-01-07 01:17:01.712187 nffdgsegs 16360458943859 14554.05654654ms 0 -5432523"),
+        key: "table_defg",
+        var_schema: {
+            "timestamp": timestamp,
+            "vbool": boolean,
+            "vdouble": double,
+            "vint": int,
+            "vstr": string,
+            "vuint": uint,
+        },
+    ),
+]

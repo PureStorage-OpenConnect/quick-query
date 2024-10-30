@@ -1,0 +1,10 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+[env]
+# This can be overriden by setting it externally
+# PKG_CONFIG_PATH =  { value = "build/qq/third_party/staging/lib/pkgconfig", relative = true }
+PCRE2_SYS_STATIC = "1"
+QQ_PROTOBUF_OUTPUT_USE_AUTOGEN_PROTO_FILES = "1"
+QQ_PROTOBUF_OUTPUT_AUTOGEN_PROTO_FILES_FROM_QQ_CONFIG_FILE = { value = "config/build_protos_config.ron", relative = true }
+QQ_PROTO_FILES_DIR_FOR_STATIC_LINKING = { value = "tests/test_patterns/test_protos", relative = true }

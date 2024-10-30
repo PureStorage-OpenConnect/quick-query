@@ -1,0 +1,20 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "quick_query_macros"
+version = "1.0.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = "2.0"
+quote = "1.0"

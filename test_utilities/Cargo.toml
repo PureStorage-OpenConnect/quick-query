@@ -1,0 +1,14 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "test_utilities"
+version = "0.1.0"
+license.workspace = true
+repository.workspace = true
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+insta.workspace = true

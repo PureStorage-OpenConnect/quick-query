@@ -1,0 +1,32 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+receivers:
+  influxdb:
+    endpoint: 0.0.0.0:8186
+processors:
+  batch:
+    send_batch_size: 1000
+    timeout: 10s
+  # Ref: https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/resourcedetectionprocessor/README.md
+extensions:
+  health_check: {}
+  zpages: {}
+exporters:
+  otlp:
+    endpoint: "localhost:4317"
+    tls:
+      insecure: true
+  logging:
+    # verbosity of the logging export: detailed, normal, basic
+    verbosity: normal
+service:
+  telemetry:
+    metrics:
+      address: 0.0.0.0:8888
+  extensions: [health_check, zpages]
+  pipelines:
+    metrics:
+      receivers: [influxdb]
+      processors: [batch]
+      exporters: [otlp]

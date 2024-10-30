@@ -1,0 +1,52 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+// these patterns are used by `build.rs` to generate the protobufs for the StaticProtoFaker
+// (see `QQ_PROTOBUF_OUTPUT_AUTOGEN_PROTO_FILES_FROM_QQ_CONFIG_FILE` in `.cargo/config.toml`)
+[
+    (
+        type: re,
+        search: r#"^(?P<timestamp>[A-Z][a-z]{2} [ 0-9]\d \d{2}:\d{2}:\d{2}) (?P<hostname>[\w.-]+) (?P<program>[\w./-]+)(?:\[(?P<pid>\d+)\])?: (?P<message>.*)$"#,
+        example: Some("May 11 15:17:02 host-a CRON[10973]: pam_unix(cron:session): session opened for user root by (uid=0)"),
+        key: "build_protos_syslog_line",
+        var_schema: {
+            "timestamp": timestamp_syslog,
+            "hostname": string,
+            "program": string,
+            "pid": int,
+            "message": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^(?P<client_ip>\S+) (?P<ident>\S+) (?P<user>\S+) \[(?P<timestamp>[^\]]+)\] "(?P<method>[A-Z]+) (?P<path>\S+) HTTP/(?P<http_version>[0-9.]+)" (?P<status>\d{3}) (?P<bytes>\d+) "(?P<referrer>[^"]*)" "(?P<agent>[^"]*)"$"#,
+        example: Some(r#"198.51.100.7 - alice [10/Oct/2023:13:55:36 +0000] "GET /index.html HTTP/1.1" 200 2326 "http://example.com/start.html" "Mozilla/5.0 (X11; Linux x86_64)""#),
+        key: "build_protos_httpd_combined",
+        var_schema: {
+            "client_ip": string,
+            "ident": string,
+            "user": string,
+            "timestamp": timestamp_clf,
+            "method": string,
+            "path": string,
+            "http_version": string,
+            "status": uint,
+            "bytes": uint,
+            "referrer": string,
+            "agent": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{6}) (?P<name>\S+) count=(?P<count>-?\d+) latency=(?P<latency>[0-9.]+)ms ok=(?P<ok>true|false|0|1)$"#,
+        example: Some("2023-10-10 13:55:36.123456 worker-1 count=-42 latency=14.25ms ok=true"),
+        key: "build_protos_iso_kv",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "name": string,
+            "count": int,
+            "latency": double,
+            "ok": boolean,
+        },
+    ),
+]

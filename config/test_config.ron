@@ -1,0 +1,181 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+QQConfig (
+    instance_name: "qq-test",
+    // core_runtime_worker_threads: 1,
+    core_runtime_worker_threads: 15,
+    inputs_with_transformers: {
+        "reg_1": RegularFiles (
+            files: [
+                "tests/test_logs/generated.log",
+                // "tests/test_data/sample_lines.log",
+
+                /// compressed inputs (create them with `gzip -k` / `zstd -k` on tests/test_logs/generated.log):
+                // "tests/test_logs/generated.log.gz",
+                // "tests/test_logs/generated.log.zst",
+            ],
+            // data_format: Gzip (),
+            // data_format: Zstd (),
+        ),
+        // "reg_2":  RegularFiles (
+        //     files: [
+        //         "tests/test_data/sample_lines.log",
+        //     ],
+        //     // match_with_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        // "tcp_2": TCPSocket (
+        //     bind_ip: "127.0.0.1",
+        //     bind_port: 8181,
+        //     // match_with_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        // "uds_1": UnixSocket (
+        //     path: "/tmp/qq-123",
+        //     // data_format: PlainText (),
+        //     // data_format: Gzip (),
+        //     // data_format: Zstd (),
+        //     // match_with_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        // "uds_2": UnixSocketClient (
+        //     path: "/tmp/qq-123",
+        //     origin: "hello.log",
+        //     // data_format: Gzip (),
+        //     // data_format: Zstd (),
+        //     // match_with_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        //// If input is from terminal, you'll need to press Ctrl+C and Enter to stop the program.
+        // "stdin_1": Stdin (
+        //     // data_format: Gzip (),
+        //     // data_format: Zstd (),
+        // )
+        // "tcp_plain": TCPSocket (
+        //     bind_ip: "127.0.0.1",
+        //     bind_port: 8184,
+        //     // data_format: Gzip (),
+        //     // data_format: Zstd (),
+        //     // match_with_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        // "tcp_flb_msgpack": TCPSocket (
+        //     bind_ip: "127.0.0.1",
+        //     bind_port: 5170,
+        //     data_format: FluentBitMsgPack, // if you send 'tag' with the message, it will be ignored!
+        //     // match_with_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        // "tcp_flb_msgpack_tag": TCPSocket (
+        //     bind_ip: "127.0.0.1",
+        //     bind_port: 5172,
+        //     data_format: FluentBitMsgPackWithTag,
+        // ),
+    },
+    matcher: HyperscanPCREMatcher (
+        // max_concurrent_match_tasks: 1,
+        max_concurrent_match_tasks: 15,
+        pattern_sets: {
+            "test": MatchPatternSet (
+                files: [
+                    "tests/test_patterns/grok/aws.ron",
+                    "tests/test_patterns/grok/bacula.ron",
+                    "tests/test_patterns/grok/bind.ron",
+                    "tests/test_patterns/grok/bro.ron",
+                    "tests/test_patterns/grok/exim.ron",
+                    "tests/test_patterns/grok/firewalls.ron",
+                    "tests/test_patterns/grok/grok_patterns.ron",
+                    "tests/test_patterns/grok/haproxy.ron",
+                    "tests/test_patterns/grok/httpd.ron",
+                    "tests/test_patterns/grok/java.ron",
+                    "tests/test_patterns/grok/junos.ron",
+                    "tests/test_patterns/grok/linux_syslog.ron",
+                    "tests/test_patterns/grok/mcollective.ron",
+                    "tests/test_patterns/grok/mongodb.ron",
+                    "tests/test_patterns/grok/nagios.ron",
+                    "tests/test_patterns/grok/postgresql.ron",
+                    "tests/test_patterns/grok/rails.ron",
+                    "tests/test_patterns/grok/redis.ron",
+                    "tests/test_patterns/grok/ruby.ron",
+                    "tests/test_patterns/grok/squid.ron",
+                    "tests/test_patterns/grok/zeek.ron",
+                ],
+            ),
+            // "build_protos": MatchPatternSet (
+            //     files: [
+            //         "tests/test_patterns/build_protos.ron",
+            //     ],
+            // ),
+        },
+        hyperscan_database_dir: "./temp/",
+    ),
+    outputs: {
+        "faker_1": Faker(),
+        // "ser_files": Serializer (
+        //     tables_filepath: "./temp/serializer.db.tables",
+        //     values_filepath: "./temp/serializer.db.values",
+        //     // from_pattern_sets: [
+        //     //     "test",
+        //     // ],
+        // ),
+        /// To measure matching throughput without writing any output:
+        // "ser_dev_null": Serializer (
+        //     tables_filepath: "/dev/null",
+        //     values_filepath: "/dev/null",
+        //     matcher_to_output_chan_size: 32, // this is available for all outputs
+        // ),
+        // "sqlite_1": SQLite (
+        //     db_filepath: "./temp/qq-test-sqlite.db",
+        //     from_pattern_sets: [
+        //         "test",
+        //     ],
+        // ),
+        // "dyn_proto_1": DynamicProtoFaker (
+        //     protobuf_dir: "./temp/protodir",
+        //     // use_existing_proto_files: true,
+        //     matcher_to_output_chan_size: 1,
+        // ),
+        // "stat_proto_1": StaticProtoFaker (
+        //     // print_summary: true,
+        // ),
+    },
+
+    /// Metrics configurations
+
+    metrics: None,
+    // metrics: File (
+    //     filepath: "./temp/metrics-qq-test.txt",
+    //     interval_secs: 2,
+    // ),
+    // Go to http://localhost:3301/ (local SigNoz) to view stuff
+    // metrics: SigNoz (
+    //     endpoint_host: "localhost",
+    //     endpoint_port: 8186,
+    //     interval_secs: 10,
+    // ),
+    // metrics: MetricsObserver(port: 8125),
+    // metrics: Stdout(interval_secs: 5), // this is the default
+
+    // process_metrics: Disabled,
+
+    /// Tracing + Logging configuration
+
+    // logging: OtelLogsWithStdout (
+    //     endpoint: "http://localhost:4317",
+    //     batch_export_timeout_secs: 10,
+    // ),
+    // logging: OtelTracesWithStdout (
+    //     endpoint: "http://localhost:4317",
+    //     batch_export_timeout_secs: 10,
+    // ),
+    // logging: None,
+    // logging: Stdout, // this is the default
+    // logging: File ( filepath: "qq_v8_logging.log" ),
+)

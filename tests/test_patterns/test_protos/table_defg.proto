@@ -1,0 +1,15 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+package test_patterns;
+message table_defg {
+    google.protobuf.Timestamp timestamp = 1;
+string vstr = 2;
+uint64 vuint = 3;
+double vdouble = 4;
+bool vbool = 5;
+int64 vint = 6;
+
+}

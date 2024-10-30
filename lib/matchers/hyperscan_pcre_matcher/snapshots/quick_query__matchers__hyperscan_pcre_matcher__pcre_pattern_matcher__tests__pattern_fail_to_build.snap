@@ -1,0 +1,7 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/pcre_pattern_matcher.rs
+expression: "PCREPatternMatcher::new(regex, &HashMap::new())"
+---
+Err(
+    "error building regex with PCRE: PCRE2: error compiling pattern at offset 13: syntax error in subpattern name (missing terminator?)",
+)

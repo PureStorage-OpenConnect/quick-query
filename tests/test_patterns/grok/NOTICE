@@ -1,0 +1,6 @@
+The signatures in this directory are derived from logstash-patterns-core
+(https://github.com/logstash-plugins/logstash-patterns-core), commit
+f01f3f34cfab13a28b0822bdba33db41823cb1d8, which is licensed under the Apache License 2.0.
+
+Elasticsearch
+Copyright 2012-2015 Elasticsearch

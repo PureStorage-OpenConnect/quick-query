@@ -1,0 +1,157 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+// Derived from logstash-patterns-core f01f3f34cfab13a28b0822bdba33db41823cb1d8 (Apache-2.0, Copyright Elasticsearch).
+[
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>(?:[Aa]lert|ALERT|[Tt]race|TRACE|[Dd]ebug|DEBUG|[Nn]otice|NOTICE|[Ii]nfo?(?:rmation)?|INFO?(?:RMATION)?|[Ww]arn?(?:ing)?|WARN?(?:ING)?|[Ee]rr?(?:or)?|ERR?(?:OR)?|[Cc]rit?(?:ical)?|CRIT?(?:ICAL)?|[Ff]atal|FATAL|[Ss]evere|SEVERE|EMERG(?:ENCY)?|[Ee]merg(?:ency)?))"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  INFO -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>ALERT)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  ALERT -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_alert",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>TRACE)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  TRACE -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_trace",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>DEBUG)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  DEBUG -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_debug",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>NOTICE)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  NOTICE -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_notice",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>INFO)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  INFO -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_info",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>WARN)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  WARN -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_warn",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>WARNING)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  WARNING -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_warning",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>ERROR)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  ERROR -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_error",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>CRITICAL)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  CRITICAL -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_critical",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>FATAL)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  FATAL -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_fatal",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>SEVERE)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  SEVERE -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_severe",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^., \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\](?:\s*)(?P<log_level>EMERG)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  EMERG -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_mcollective_emerg",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?):"#,
+        example: Some(r#"2014-02-15T23:39:43.945958Z my-test-loadbalancer 192.0.2.1:2817 192.0.2.2:80 0.000073 0.001048 0.000057 200 200 0 29 "GET http://www.example.com:80/ HTTP/1.1""#),
+        key: "grok_mcollectiveaudit",
+        var_schema: {
+            "timestamp": string,
+        },
+    ),
+]

@@ -1,0 +1,20 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/pcre_pattern_matcher.rs
+expression: "PCREPatternMatcher::new(regex, &capture_groups_data_types_map)"
+snapshot_kind: text
+---
+Ok(
+    PCREPatternMatcher {
+        match_pattern_capture_groups: [
+            CaptureGroup {
+                name: "user",
+                data_type: String,
+            },
+            CaptureGroup {
+                name: "client_ip",
+                data_type: String,
+            },
+        ],
+        pcre_regex: Regex("^(?P<timestamp>[A-Z][a-z]{2} [ 0-9]\\d \\d{2}:\\d{2}:\\d{2})\\s(?P<hostname>[\\w.-]+)\\s(?P<program>[\\w-]+)\\[(?P<pid>[0-9]+)\\]:\\sAccepted (?P<auth_method>\\w+) for (?P<user>\\S+) from (?P<client_ip>\\S+) port (?P<client_port>[0-9]+)"),
+    },
+)

@@ -1,0 +1,9 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/pcre_pattern_matcher.rs
+expression: lines
+snapshot_kind: text
+---
+[
+  " WARN unknown_capture_groups_present: quick_query::matchers::hyperscan_pcre_matcher::pcre_pattern_matcher: capture group defined in var_schema is not found in regex. it will not be extracted and written to output capture_group=byebye regex=^(?P<timestamp>[A-Z][a-z]{2} [ 0-9]\\d \\d{2}:\\d{2}:\\d{2})\\s(?P<hostname>[\\w.-]+)\\s(?P<program>[\\w-]+)\\[(?P<pid>[0-9]+)\\]:\\sAccepted (?P<auth_method>\\w+) for (?P<user>\\S+) from (?P<client_ip>\\S+) port (?P<client_port>[0-9]+)",
+  " WARN unknown_capture_groups_present: quick_query::matchers::hyperscan_pcre_matcher::pcre_pattern_matcher: capture group defined in var_schema is not found in regex. it will not be extracted and written to output capture_group=something regex=^(?P<timestamp>[A-Z][a-z]{2} [ 0-9]\\d \\d{2}:\\d{2}:\\d{2})\\s(?P<hostname>[\\w.-]+)\\s(?P<program>[\\w-]+)\\[(?P<pid>[0-9]+)\\]:\\sAccepted (?P<auth_method>\\w+) for (?P<user>\\S+) from (?P<client_ip>\\S+) port (?P<client_port>[0-9]+)",
+]

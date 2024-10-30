@@ -1,0 +1,18 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+// Derived from logstash-patterns-core f01f3f34cfab13a28b0822bdba33db41823cb1d8 (Apache-2.0, Copyright Elasticsearch).
+[
+    (
+        type: re,
+        search: r#"(?P<timestamp>(?:(?:(?:(?:0?[1-9]|1[0-2]))[/-](?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[/-](?:(?:\d\d){1,2}))|(?:(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[./-](?:(?:0?[1-9]|1[0-2]))[./-](?:(?:\d\d){1,2})))[- ](?:(?:(?:2[0123]|[01]?[0-9])):(?:(?:[0-5][0-9]))(?::(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?))))) (?P<event_timezone>(?:[APMCE][SD]T|UTC)) (?P<user_name>.*?) (?P<postgresql_log_connection_id>.*) (?P<process_pid>\b(?:[1-9][0-9]*)\b)"#,
+        example: None,
+        key: "grok_postgresql",
+        var_schema: {
+            "timestamp": string,
+            "event_timezone": string,
+            "user_name": string,
+            "postgresql_log_connection_id": string,
+            "process_pid": int,
+        },
+    ),
+]

@@ -1,0 +1,72 @@
+2014-02-15T23:39:43.945958Z my-test-loadbalancer 192.0.2.1:2817 192.0.2.2:80 0.000073 0.001048 0.000057 200 200 0 29 "GET http://www.example.com:80/ HTTP/1.1"
+Mar 16 00:01:25 host-a postfix/smtpd[1713]: connect from host-g.example.com[192.0.2.14]
+May 11 15:17:02 host-o.example.com CRON[10973]: pam_unix(cron:session): session opened for user root by (uid=0)
+Jul 17 12:17:01 host-q CRON[869568]: (root) CMD (   cd / && run-parts --report /etc/cron.hourly)
+<174>1 2016-11-14T09:49:23+01:00 192.0.2.91 named 2255 - -  info: client 192.0.2.92#63295 (host-p.example.com): query: host-p.example.com IN A + (192.0.2.93)
+192.0.2.67 - - [24/Feb/2015:23:13:42 +0000] "GET /presentations/logstash-monitorama-2013/images/kibana-search.png HTTP/1.1" 200 203023 "http://host-i.example.com/presentations/logstash-monitorama-2013/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/32.0.1700.77 Safari/537.36"
+[Mon Aug 31 16:27:04 2015] [error] [client 192.0.2.69] Premature end of script headers: example.com
+[Mon Aug 31 09:30:48.958285 2015] [proxy_fcgi:error] [pid 28787:tid 140169587934976] (70008)Partial results are valid but processing is incomplete: [client 192.0.2.68:59307] AH01075: Error dispatching request to : (reading input brigade), referer: http://example.com/index.php?id_product=11&controller=product
+  at com.sample.stacktrace.StackTraceExample.aMethod(StackTraceExample.java:42)
+31-Jul-2020 16:40:38.505 INFO [localhost-startStop-1] org.apache.catalina.startup.HostConfig.deployDirectory 
+2014-01-09 20:03:28,269 -0800 | ERROR | com.example.service.ExampleService - something compeletely unexpected happened...
+[4018] 14 Nov 07:01:22.119 * Background saving terminated with success
+1470637867.953466 [0 192.0.2.82:52500] "info"
+[conn11485496] query sample.User query: { clientId: 12345 } ntoreturn:0 ntoskip:0 nscanned:287011 keyUpdates:0 numYields: 2 locks(micros) r:4187700 nreturned:18 reslen:14019 2340ms
+2014-11-03T18:28:32.450-0500 I NETWORK [initandlisten] waiting for connections on port 27017
+2015-05-13T23:39:43.945958Z my-loadbalancer 192.0.2.1:2817 192.0.2.2:80 0.000086 0.001048 0.001337 200 200 0 57 "GET https://www.example.com:443/ HTTP/1.1" "curl/7.38.0 (#56-0ef1d4a5)" DHE-RSA-AES128-SHA TLSv1.2
+Started POST "/api/v3/internal/allowed" for 127.0.0.1 at 2015-08-05 11:37:01 +0200
+I, [2010-12-29T11:15:32.321744 #11479]  INFO -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level
+1525344856.899  16867 192.0.2.84 TCP_TUNNEL/200 6256 CONNECT host-k.example.com:443 - HIER_DIRECT/192.0.2.85 -
+79a5 mybucket [06/Feb/2014:00:00:38 +0000] 192.0.2.4 79a5 3E57427F3EXAMPLE REST.GET.VERSIONING - "GET /mybucket?versioning HTTP/1.1" 200 - 113 - 7 - "-" "S3Console/0.4" -
+127.0.0.1:39759 [09/Dec/2013:12:59:46.633] loadbalancer default/instance8 0/51536/1/48082/+99627 200 83285 - - ---- 87/87/87/1/0 0/67 {192.0.2.61} "GET / HTTP/1.1"
+Dec  9 13:01:26 host-g haproxy[28029]: 127.0.0.1:39759 [09/Dec/2013:12:59:46.633] loadbalancer default/instance8 0/51536/1/48082/99627 200 83285 - - ---- 87/87/87/1/0 0/67 {192.0.2.61} "GET /path/to/image HTTP/1.1"
+Sep 20 15:44:23 127.0.0.1 haproxy[25457]: 127.0.0.1:40962 [20/Sep/2018:15:44:23.285] main app/<NOSRV> -1/-1/1 212 SC 1/1/0/0/0 0/0
+/var/log/named/query.log
+User defined maximum volume capacity 108,372,182,400 exceeded on device "FStorage" (/var/lib/bac/storage).
+End of medium on Volume "TestShortZN0014" Bytes=5,228,777 Blocks=82 at 21-Dec-2016 12:30.
+25-Aug 10:50 bacula-sd JobId 24: Labeled new Volume "Vol-0018" on device "FileChgr1-Dev1" (/opt/bacula/disk).
+25-Aug 10:50 bacula-sd JobId 24: Wrote label to prelabeled Volume "Volume01" on device "Device01" (/dev/nst0)
+24-Aug 01:54 crey-sd JobId 215534: New volume "DiffAuto-4861" mounted on device "vDrive-1" (/usr/local/bac/volumes) at 24-Aug-2015 01:54.
+24-Feb 16:36 starfury-fd JobId 3: Could not open directory "/root": ERR=Permission denied
+15-Dec 17:50 host-c.example.com JobId 13:      Could not stat /var/lib/bacula/bacula.sql: ERR=No such file or directory
+Ready to append to end of Volume "F-0032" size=97835302
+09-Aug 15:14 InternetServer-sd JobId 122971, Job nyi_maildir.2013-03-03_22.00.00_51 marked to be canceled.
+11-Nov 13:28 bacula-dir JobId 11: Fatal error: bsock.c:133 Unable to connect to Client: dc0-fd on host-d.example.com:9102. ERR=Connection refused
+16-May 11:59 samy-dir JobId 0: Fatal error: Unable to authenticate with File daemon at "cardam.home.domain:9102". Possible causes:
+09-Jan 19:54 bacula-host JobId 265896: Created new Volume "FullAuto-8812" in catalog.
+client @0x7f85b4026ed0 127.0.0.1#42520 (host-e.example.com): query: host-e.example.com IN A +E(0)K (192.0.2.11)
+17-Feb-2018 23:06:56.326 queries: info: client 192.0.2.6#12345 (test.example.com): query: test.example.com IN A +E(0)K (192.0.2.7)
+H=host-h.example.com [192.0.2.16]:51792 I=[192.0.2.17]:25 P=esmtps X=TLSv1:AES256-SHA:256 CV=no S=21778 
+1995-10-31 08:57:53 0tACW1-0005MB-00 <= frank@example.com H=mailer.fict.example [192.0.2.15] 
+<191>Jan 24 11:28:30.407: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to down
+access-list inside permitted tcp inside/192.0.2.23(51763) -> outside/192.0.2.24(80) hit-cnt 1 first hit [0x62c4905, 0x0]
+ASA-3-106014: Deny inbound icmp src fw111:192.0.2.19 dst fw111:192.0.2.20(type 8, code 0)
+ASA-2-106001: Inbound TCP connection denied from 192.0.2.10/43803 to 192.0.2.19/14322 flags SYN on interface out111
+ASA-2-106006: Deny inbound UDP from 192.0.2.10/65020 to 192.0.2.19/65021 on interface fw111
+Deny TCP (no connection) from 192.0.2.21/2278 to 192.0.2.22/80 flags RST on interface eth0
+ASA-4-106021: Deny TCP reverse path check from 192.0.2.10 to 192.0.2.19 on interface fw111
+Deny tcp src outside:192.0.2.27/50240 dst inside:192.0.2.28/23 by access-group "S_OUTSIDE_TO_INSIDE" [0x54c7fa80, 0x0]
+192.0.2.29(DOMAIN\login) Accessed URL 192.0.2.25:http://example.org/
+ASA-6-110002: Failed to locate egress interface for TCP from sourceInterfaceName:192.0.2.30/7777 to 192.0.2.10/123412
+ASA-6-302013: Built outbound TCP connection 11757 for outside:192.0.2.31/80 (192.0.2.31/80)(some.user) to inside:192.0.2.32/1772 (192.0.2.32/1772)
+302020: Built inbound ICMP connection for faddr 192.0.2.33/18425 gaddr 192.0.2.34/0 laddr 192.0.2.35/0
+Built dynamic TCP translation from inside:192.0.2.32/1772 to outside:192.0.2.36/8256
+ASA-3-313001: Denied ICMP type=3, code=3 from 192.0.2.37 on interface Outside
+%ASA-4-402117: IPSEC: Received a non-IPSec packet (protocol= ICMP) from 192.0.2.41 to 192.0.2.42.
+%ASA-4-402119: IPSEC: Received an ESP packet (SPI= 0x1B86506B, sequence number= 0x28B) from 192.0.2.43 (user= Bangalo) to 192.0.2.44 that failed anti-replay checking.
+%ASA-4-419001: Dropping TCP packet from outside:192.0.2.45/80 to inside:192.0.2.46/49043, reason: MSS exceeded, MSS 1380, data 1460
+%ASA-4-419002: Duplicate TCP SYN from OUTSIDE:192.0.2.47/65087 to INSIDE:192.0.2.48/443 with different initial sequence number.
+%ASA-6-602303: IPSEC: An outbound LAN-to-LAN SA (SPI= 0xF81283) between 192.0.2.30 and 192.0.2.10 (user= admin) has been created.
+%PIX-7-710001: TCP access requested from 192.0.2.28/2354 to inside:192.0.2.27/443
+Mar  8 20:16:44 host-c kernel: [20474.050964] SFW2-INext-ACC-TCP IN=eth0 OUT= MAC=28:45:a7:f3:18:00:00:22:15:67:6a:25:08:00 SRC=192.0.2.55 DST=192.0.2.56 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=6429 DF PROTO=TCP SPT=59282 DPT=631 WINDOW=14600 RES=0x00 SYN URGP=0 OPT (020405B40402080A00825F5D0000000001030307)
+Jan 29 00:00:28 host-b kernel: SFW2-INext-DROP-DEFLT IN=ppp0 OUT= MAC= SRC=192.0.2.53 DST=192.0.2.54 LEN=512 TOS=0x00 PREC=0x00 TTL=70 ID=55012 PROTO=UDP SPT=24128 DPT=1026 LEN=492
+Jan 15 11:21:13 host-f kernel: SFW2-INext-ACC-RELATED IN=eth0 OUT=eth1 MAC= SRC=2001:db8::1 DST=2001:db8::2 LEN=527 TC=0 HOPLIMIT=255 FLOWLBL=804001 PROTO=UDP SPT=5353 DPT=5353 LEN=487
+IN=eth2 OUT=eth2 SRC=192.0.2.63 DST=192.0.2.83 LEN=141 TOS=0x00 PREC=0x00 TTL=63 ID=55251 PROTO=UDP SPT=5353 DPT=5335 LEN=121
+[1427925600] CURRENT SERVICE STATE: nagioshost;SSH;OK;HARD;1;nagiosmessage
+[1427925600] CURRENT HOST STATE: nagioshost;UP;HARD;1;PING OK - Packet loss = 0%, RTA = 2.24 ms
+[1427950229] SERVICE NOTIFICATION: nagiosadmin;varnish;Varnish Backend Connections;CRITICAL;notify-service-by-email;Current value: 337.0, warn threshold: 10.0, crit threshold: 20.0
+[1429878690] HOST NOTIFICATION: nagiosadmin;127.0.0.1;DOWN;host-notify-by-email;CRITICAL - Socket timeout after 10 seconds
+[1427925689] SERVICE ALERT: varnish;Varnish Backend Connections;CRITICAL;SOFT;1;Current value: 154.0, warn threshold: 10.0, crit threshold: 20.0
+[1427925600] TIMEPERIOD TRANSITION: 24X7;-1;1
+[1334609999] EXTERNAL COMMAND: SCHEDULE_HOST_DOWNTIME;sputnik;1334665800;1334553600;1;0;120;nagiosadmin;test;
+192.0.2.4 arn:aws:iam::123456:user/alice@example.com A1206F460EXAMPLE REST.GET.BUCKETPOLICY - 

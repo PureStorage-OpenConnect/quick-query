@@ -1,0 +1,5 @@
+---
+source: lib/matchers/hyperscan_pcre_matcher/pcre_pattern_matcher.rs
+expression: e
+---
+"internal error: no captures found in line"

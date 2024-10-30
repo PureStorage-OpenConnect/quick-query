@@ -1,0 +1,172 @@
+# Copyright 2026 Everpure
+# SPDX-License-Identifier: Apache-2.0
+
+[workspace]
+members = ["quick_query_macros", "test_utilities"]
+
+# refer further at https://doc.rust-lang.org/cargo/reference/workspaces.html
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.82"
+authors = ["Everpure <openconnect@purestorage.com>"]
+license = "Apache-2.0"
+repository = "https://github.com/purestorage-openconnect/quick-query"
+homepage = "https://github.com/purestorage-openconnect/quick-query"
+documentation = "https://github.com/purestorage-openconnect/quick-query"
+
+[workspace.dependencies]
+insta = { version = "1.40.0", features = ["ron", "redactions", "filters"] }
+
+[package]
+name = "quick-query"
+version = "8.0.0-beta.2"
+authors.workspace = true
+description = "A high performance, high throughput, and low latency data processor"
+license.workspace = true
+readme = "README.md"
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+default-run = "qq"
+build = "build.rs"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "quick_query"
+path = "lib/lib.rs"
+
+[[bin]]
+name = "qq"
+path = "src/main.rs"
+
+[[bin]]
+name = "tcp-client"
+path = "tcp_client/main.rs"
+
+[dependencies]
+uuid = { version = "1.8.0", features = ["v4", "fast-rng"] }
+once_cell = "1.19.0"
+scopeguard = "1.2.0"
+futures = "0.3"
+futures-util = "0.3"
+bytes = "1"
+tokio = { version = "1", features = ["full"] }
+memmap2 = "0.9.4"
+safer_owning_ref = "0.5"
+dashmap = { version = "6.1.0", features = ["serde"] }
+phf = { version = "0.11", features = ["macros"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_derive = "1.0"
+serde_json = "1.0"
+ron = "0.8"
+serde_bytes = "0.11"
+pcre2 = "0.2.7"
+strum = { version = "0.26", features = ["derive"] }
+hyperscan = { version = "0.3.2", features = ["static"] }
+async-stream = "0.3.5"
+async-compression = { version = "0.4.12", features = ["gzip", "zstd", "tokio"] }
+crc32c = "0.6"
+tokio-rmp-codec = { git = "https://github.com/enygmator/tokio-rmp-codec.git" }
+tokio-util = { version = "0.7", features = ["codec", "rt"] }
+tokio-stream = "0.1.15"
+async-scoped = { version = "0.9.0", features = ["use-tokio"] }
+tub = "0.3.7"
+sqlx = { version = "0.8", features = [ "runtime-tokio", "sqlite", "chrono" ] }
+chrono = "0.4"
+anyhow = "1.0"
+thiserror = "1.0"
+clap = { version = "4.5.4", features = ["derive"] }
+tracing = { version = "0.1", features = ["max_level_trace", "release_max_level_debug"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "chrono"] }
+# fix version for following to avoid breakage
+opentelemetry = "=0.26.0"
+opentelemetry-semantic-conventions = { version = "=0.26.0", features = ["semconv_experimental"] }
+opentelemetry_sdk = { version = "=0.26.0", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "=0.26.0", features = ["grpc-tonic"] }
+opentelemetry-appender-tracing = "=0.26.0"
+tracing-opentelemetry = "0.27.0"
+metrics-tracing-context = "0.15.0"
+log = { version = "0.4", features = ["kv", "serde"] } # this is used for "simple logging"
+env_logger = { version = "0.11.5", features = ["unstable-kv"] } # this is used for "simple logging"
+protox = "0.7.0"
+prost = "0.13"
+prost-types = "0.13" # Only necessary if using Protobuf well-known types (like google.protobuf.Timestamp)
+libc = "0.2"
+quick_query_macros = { path = "quick_query_macros" }
+
+# metrics has not reached 1.0, so we need to be careful.
+# Though, many seem to be using it, so it should be fine to use,
+# especially since it's just for testing, and not really for runtime.
+metrics = "^0.22"
+metrics-util = "=0.16.3"
+metrics-exporter-tcp = "^0.9.0"
+metrics-process = "~2.0.0"
+metrics-exporter-influx = "0.2.0"
+
+[build-dependencies]
+anyhow = "1.0"
+protox = "0.7.0"
+prost-build = "0.13.3"
+strum = { version = "0.26", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_derive = "1.0"
+serde_json = "1.0"
+ron = "0.8"
+log = { version = "0.4", features = ["kv", "kv_std", "serde"] } # this is used for "simple logging"
+env_logger = { version = "0.11.5", features = ["unstable-kv"] } # this is used for "simple logging"
+
+[dev-dependencies]
+test_utilities = { path = "test_utilities" }
+rand = "0.8.5"
+tempfile = "3"
+pretty_assertions = "1.4.0"
+rstest = "0.23.0"
+insta.workspace = true
+tokio-test = "0.4.4"
+tracing-test = "0.2.5"
+maplit = "1.0.2"
+
+[patch.crates-io]
+metrics-exporter-influx = { git = "https://github.com/enygmator/metrics-exporter-influx", branch = "fix-exporter-state" }
+metrics-util =  { git = "https://github.com/enygmator/metrics/", branch = "fix-metrics-util-pub-export" }
+metrics = { git = "https://github.com/enygmator/metrics/", branch = "fix-metrics-util-pub-export" }
+
+# refer https://doc.rust-lang.org/cargo/reference/profiles.html
+# use dev profile to generate the debug version of the binary, and for everyday development
+[profile.dev]
+opt-level = 3 # Optimize for speed
+# without the above optimization, the QQ code runs much more slowly that it would in prod
+
+# speed up insta
+[profile.dev.package]
+insta.opt-level = 3
+similar.opt-level = 3
+
+# the `lto` and `codegen-units` provide some speedup (of around 5%), but take LOT of time to build/compile
+# so, we'll only use `release` profile when building final binaries, or when it comes to testing perf
+[profile.release]
+codegen-units = 1
+lto = true
+# # panic = "abort" # this isn't how we want to handle panic in QQ, so we won't enable this optimization
+
+# Technically, "optimized-dev" should be named as "faster-to-compile-release" :).
+# the `optimized-dev` profile is used during regular development, where it is basically a release
+# build, but without extreme optimizations (like `lto` and `codegen-units`). The reason I'm not using the
+# `dev` profile is that it enables stuff like `debug` and other "checks", which may be needed at times
+# (like flamegraph test, where you need all info), and therefore I want to leave it as it is, so that we
+# can switch to it when needed.
+[profile.optimized-dev]
+inherits = "release"
+codegen-units = 256
+lto = false
+incremental = true
+
+# speed up insta
+[profile.optimized-dev.package]
+insta.opt-level = 3
+similar.opt-level = 3

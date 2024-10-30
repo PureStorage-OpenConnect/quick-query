@@ -1,0 +1,92 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+// Derived from logstash-patterns-core f01f3f34cfab13a28b0822bdba33db41823cb1d8 (Apache-2.0, Copyright Elasticsearch).
+[
+    (
+        type: re,
+        search: r#"(?P<ruby_loglevel>(?:DEBUG|FATAL|ERROR|WARN|INFO))"#,
+        example: Some(r#"INFO: Initializing, config='org.apache.struts.util.LocalStrings', returnNull=true"#),
+        key: "grok_ruby_loglevel",
+        var_schema: {
+            "ruby_loglevel": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^[DFEWI], \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\] *(?P<log_level>(?:DEBUG|FATAL|ERROR|WARN|INFO)) -- +(?P<process_name>.*?): (?P<message>.*)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  INFO -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_ruby_logger",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+            "process_name": string,
+            "message": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^[DFEWI], \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\] *(?P<log_level>DEBUG) -- +(?P<process_name>.*?): (?P<message>.*)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  DEBUG -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_ruby_logger_debug",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+            "process_name": string,
+            "message": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^[DFEWI], \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\] *(?P<log_level>FATAL) -- +(?P<process_name>.*?): (?P<message>.*)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  FATAL -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_ruby_logger_fatal",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+            "process_name": string,
+            "message": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^[DFEWI], \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\] *(?P<log_level>ERROR) -- +(?P<process_name>.*?): (?P<message>.*)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  ERROR -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_ruby_logger_error",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+            "process_name": string,
+            "message": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^[DFEWI], \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\] *(?P<log_level>WARN) -- +(?P<process_name>.*?): (?P<message>.*)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  WARN -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_ruby_logger_warn",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+            "process_name": string,
+            "message": string,
+        },
+    ),
+    (
+        type: re,
+        search: r#"^[DFEWI], \[(?P<timestamp>(?:(?:\d\d){1,2})-(?:(?:0?[1-9]|1[0-2]))-(?:(?:(?:0[1-9])|(?:[12][0-9])|(?:3[01])|[1-9]))[T ](?:(?:2[0123]|[01]?[0-9])):?(?:(?:[0-5][0-9]))(?::?(?:(?:(?:[0-5]?[0-9]|60)(?:[:.,][0-9]+)?)))?(?:(?:Z|[+-](?:(?:2[0123]|[01]?[0-9]))(?::?(?:(?:[0-5][0-9])))))?) #(?P<process_pid>\b(?:[1-9][0-9]*)\b)\] *(?P<log_level>INFO) -- +(?P<process_name>.*?): (?P<message>.*)"#,
+        example: Some(r#"I, [2010-12-29T11:15:32.321744 #11479]  INFO -- : mcollectived:33 The Marionette Collective 1.1.0 started logging at info level"#),
+        key: "grok_ruby_logger_info",
+        var_schema: {
+            "timestamp": timestamp_iso,
+            "process_pid": int,
+            "log_level": string,
+            "process_name": string,
+            "message": string,
+        },
+    ),
+]

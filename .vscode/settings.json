@@ -1,0 +1,11 @@
+{
+    "rust-analyzer.inlayHints.implicitDrops.enable": false,
+    "rust-analyzer.server.extraEnv": {
+       "PKG_CONFIG_PATH": "build/qq/staging/lib/pkgconfig/",
+       "QQ_PROTOBUF_OUTPUT_PROTO_FILES_PKG": "test_p1",
+    },
+    "lldb.displayFormat": "auto",
+    "lldb.showDisassembly": "auto",
+    "lldb.dereferencePointers": true,
+    "lldb.consoleMode": "evaluate"
+}

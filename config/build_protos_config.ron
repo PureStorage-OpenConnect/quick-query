@@ -1,0 +1,25 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+/// this config is only read by `build.rs`, to generate the protobufs used by the StaticProtoFaker
+/// (see `QQ_PROTOBUF_OUTPUT_AUTOGEN_PROTO_FILES_FROM_QQ_CONFIG_FILE` in `.cargo/config.toml`)
+
+QQConfig (
+    instance_name: "qq-build-protos",
+    inputs_with_transformers: {
+        "stdin_1": Stdin (),
+    },
+    matcher: HyperscanPCREMatcher (
+        pattern_sets: {
+            "build_protos": MatchPatternSet (
+                files: [
+                    "tests/test_patterns/build_protos.ron",
+                ],
+            ),
+        },
+        hyperscan_database_dir: "./temp/",
+    ),
+    outputs: {
+        "stat_proto_1": StaticProtoFaker (),
+    },
+)

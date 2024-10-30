@@ -1,0 +1,54 @@
+// Copyright 2026 Everpure
+// SPDX-License-Identifier: Apache-2.0
+
+QQConfig (
+    instance_name: "qq-example",
+    inputs_with_transformers: {
+        "reg_1": RegularFiles (
+            files: [
+                /// generate it with `cd tasks && make generate-test-logs`
+                "tests/test_logs/generated.log",
+
+                // "tests/test_logs/generated.log.gz",
+                // "tests/test_logs/generated.log.zst",
+            ],
+            // data_format: Gzip (),
+            // data_format: Zstd (),
+        ),
+    },
+    matcher: HyperscanPCREMatcher (
+        pattern_sets: {
+            "grok": MatchPatternSet (
+                files: [
+                    "tests/test_patterns/grok/aws.ron",
+                    "tests/test_patterns/grok/bacula.ron",
+                    "tests/test_patterns/grok/bind.ron",
+                    "tests/test_patterns/grok/bro.ron",
+                    "tests/test_patterns/grok/exim.ron",
+                    "tests/test_patterns/grok/firewalls.ron",
+                    "tests/test_patterns/grok/grok_patterns.ron",
+                    "tests/test_patterns/grok/haproxy.ron",
+                    "tests/test_patterns/grok/httpd.ron",
+                    "tests/test_patterns/grok/java.ron",
+                    "tests/test_patterns/grok/junos.ron",
+                    "tests/test_patterns/grok/linux_syslog.ron",
+                    "tests/test_patterns/grok/mcollective.ron",
+                    "tests/test_patterns/grok/mongodb.ron",
+                    "tests/test_patterns/grok/nagios.ron",
+                    "tests/test_patterns/grok/postgresql.ron",
+                    "tests/test_patterns/grok/rails.ron",
+                    "tests/test_patterns/grok/redis.ron",
+                    "tests/test_patterns/grok/ruby.ron",
+                    "tests/test_patterns/grok/squid.ron",
+                    "tests/test_patterns/grok/zeek.ron",
+                ],
+            ),
+        },
+        hyperscan_database_dir: "./temp/",
+    ),
+    outputs: {
+        "faker_1": Faker(),
+    },
+
+    metrics: None,
+)
