@@ -2,6 +2,7 @@
 
 > This project has ceased to be actively maintained at Everpure since November 2024.
 > The repository will remain available for reference and community contributions.
+> Currently being maintained by a community maintainer: [@enygmator](https://github.com/enygmator) (feel free to reach out for contributions or issues)
 
 ## What Is It?
 
